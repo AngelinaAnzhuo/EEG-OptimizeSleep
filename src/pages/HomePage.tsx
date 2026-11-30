@@ -110,8 +110,34 @@ export default function HomePage() {
         </div>
       </Card>
 
+      {/* Primary monitoring button */}
+      <button
+        onClick={() => setMonitoring((v) => !v)}
+        className={`group relative mt-1 flex w-full items-center justify-center gap-3 overflow-hidden rounded-3xl px-6 py-6 transition-all duration-500 animate-slideUp ${
+          monitoring ? 'bg-gradient-to-r from-accent-purple/30 to-accent-blue/30 ring-1 ring-accent-blue/40' : 'animate-glowPulse bg-gradient-to-r from-accent-blue to-accent-purple'
+        }`}
+        style={{ animationDelay: '120ms' }}
+      >
+        <span className={`relative flex h-12 w-12 items-center justify-center rounded-2xl transition-colors ${monitoring ? 'bg-accent-cyan/20 text-accent-cyan' : 'bg-white/20 text-white'}`}>
+          {monitoring ? <Pause className="h-5 w-5" strokeWidth={2.6} fill="currentColor" /> : <Play className="h-5 w-5" strokeWidth={2.6} fill="currentColor" />}
+        </span>
+        <span className="text-left">
+          <span className="block text-[17px] font-semibold text-white">{monitoring ? t('home.stopMonitoring') : t('home.startMonitoring')}</span>
+          <span className="block text-xs text-white/70">
+            {monitoring ? `${t('home.monitoring')} · ${fmtDuration(duration)} ${t('home.recorded')}` : t('home.subgreeting')}
+          </span>
+        </span>
+        {monitoring && (
+          <span className="relative flex items-end gap-[3px] pl-2">
+            {[0, 1, 2, 3, 4].map((i) => (
+              <span key={i} className="w-[3px] rounded-full bg-accent-cyan" style={{ height: 18, animation: `breathe 1.1s ease-in-out ${i * 0.16}s infinite` }} />
+            ))}
+          </span>
+        )}
+      </button>
+
       {/* Wake-up window picker */}
-      <Card className="animate-slideUp" style={{ animationDelay: '120ms' }}>
+      <Card className="animate-slideUp" style={{ animationDelay: '180ms' }}>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <AlarmClock className="h-4 w-4 text-accent-purple" strokeWidth={2.2} />
@@ -153,32 +179,6 @@ export default function HomePage() {
           </button>
         </div>
       </Card>
-
-      {/* Primary monitoring button */}
-      <button
-        onClick={() => setMonitoring((v) => !v)}
-        className={`group relative mt-1 flex w-full items-center justify-center gap-3 overflow-hidden rounded-3xl px-6 py-6 transition-all duration-500 animate-slideUp ${
-          monitoring ? 'bg-gradient-to-r from-accent-purple/30 to-accent-blue/30 ring-1 ring-accent-blue/40' : 'animate-glowPulse bg-gradient-to-r from-accent-blue to-accent-purple'
-        }`}
-        style={{ animationDelay: '180ms' }}
-      >
-        <span className={`relative flex h-12 w-12 items-center justify-center rounded-2xl transition-colors ${monitoring ? 'bg-accent-cyan/20 text-accent-cyan' : 'bg-white/20 text-white'}`}>
-          {monitoring ? <Pause className="h-5 w-5" strokeWidth={2.6} fill="currentColor" /> : <Play className="h-5 w-5" strokeWidth={2.6} fill="currentColor" />}
-        </span>
-        <span className="text-left">
-          <span className="block text-[17px] font-semibold text-white">{monitoring ? t('home.stopMonitoring') : t('home.startMonitoring')}</span>
-          <span className="block text-xs text-white/70">
-            {monitoring ? `${t('home.monitoring')} · ${fmtDuration(duration)} ${t('home.recorded')}` : t('home.subgreeting')}
-          </span>
-        </span>
-        {monitoring && (
-          <span className="relative flex items-end gap-[3px] pl-2">
-            {[0, 1, 2, 3, 4].map((i) => (
-              <span key={i} className="w-[3px] rounded-full bg-accent-cyan" style={{ height: 18, animation: `breathe 1.1s ease-in-out ${i * 0.16}s infinite` }} />
-            ))}
-          </span>
-        )}
-      </button>
 
       {/* Morning card trigger (mock toggle) */}
       <button
